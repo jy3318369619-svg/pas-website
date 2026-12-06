@@ -118,7 +118,7 @@ const PNSS147Detail = () => {
                   lineHeight: '1.6'
                 }}>
                   <li>2025 Commonwealth Billiards Championships</li>
-                  <li>2025 Oman World Cup of Snooker (Men’s & Teams)</li>
+                  <li>2025–27 Oman World Cup of Snooker (Men’s & Teams)</li>
                   <li>2025 Arab Championship</li>
                 </ul>
               </div>
