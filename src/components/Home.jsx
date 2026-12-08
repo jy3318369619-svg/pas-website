@@ -248,30 +248,30 @@ const Home = () => {
       subtitle: 'International Billiards & Snooker Federation',
       logo: '/images/ibsf-logo.png',
       width: '360px',
-      height: '150px',
-      logoFrameHeight: '72px',
+      height: '220px',
+      logoFrameHeight: '112px',
       logoMaxWidth: '112px',
-      logoMaxHeight: '72px'
+      logoMaxHeight: '112px'
     },
     {
       name: 'AFBS',
       subtitle: 'Arab Federation For Billiard & Snooker',
       logo: '/images/afbs-logo.png',
       width: '360px',
-      height: '150px',
-      logoFrameHeight: '72px',
+      height: '220px',
+      logoFrameHeight: '112px',
       logoMaxWidth: '170px',
-      logoMaxHeight: '72px'
+      logoMaxHeight: '112px'
     },
     {
       name: 'OBCS',
       subtitle: 'Omani Billiard and Snooker Committee',
       logo: '/images/oman-billiard-snooker-committee.png',
       width: '360px',
-      height: '150px',
-      logoFrameHeight: '72px',
+      height: '220px',
+      logoFrameHeight: '112px',
       logoMaxWidth: '170px',
-      logoMaxHeight: '72px'
+      logoMaxHeight: '112px'
     }
   ];
   const hasMultiplePartners = partners.length > 1;
@@ -285,7 +285,7 @@ const Home = () => {
       background: '#ffffff',
       borderRadius: '16px',
       border: '1px solid rgba(0, 0, 0, 0.06)',
-      boxShadow: 'none',
+      boxShadow: '0 8px 24px rgba(0, 0, 0, 0.06)',
       display: 'flex',
       flexDirection: 'column',
       alignItems: 'center',
@@ -448,7 +448,7 @@ const Home = () => {
     }
 
     .partner-track {
-      animation: partnerScroll 48s linear infinite;
+      animation: partnerScroll 28s linear infinite;
       will-change: transform;
     }
 
@@ -852,64 +852,7 @@ const Home = () => {
           </div>
         </section>
 
-        {/* Our Partners Section - 滚动展示合作伙伴 */}
-        <section
-          className="home-partners-strip"
-          ref={el => sectionRefs.current[3] = el}
-          data-section="partners"
-          style={{
-            background: 'linear-gradient(180deg, #f8f9fa 0%, #ffffff 50%, #f8f9fa 100%)',
-            padding: '28px 0',
-            color: '#1d1d1f',
-            opacity: visibleSections.has('partners') ? 1 : 0,
-            transform: visibleSections.has('partners') ? 'translateY(0)' : 'translateY(60px)',
-            transition: 'all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94)'
-          }}
-        >
-          <div className="home-container" style={{
-            textAlign: 'center',
-            maxWidth: '1200px',
-            margin: '0 auto 12px auto',
-            padding: '0 40px'
-          }}>
-            <SplitRevealText as="h2" text="Our Partners" className="section-title" style={{
-              fontSize: '22px',
-              fontWeight: 700,
-              color: '#1d1d1f',
-              marginBottom: 0,
-              letterSpacing: 0,
-              fontFamily: "'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif"
-            }} />
 
-          </div>
-
-          {/* Scrolling marquee */}
-          <div className="partner-marquee" style={{
-            position: 'relative',
-            overflow: 'hidden',
-            padding: '8px 0',
-            WebkitMaskImage: hasMultiplePartners ? 'linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent)' : 'none',
-            maskImage: hasMultiplePartners ? 'linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent)' : 'none'
-          }}>
-            <div className="partner-track" style={{
-              display: 'flex',
-              justifyContent: hasMultiplePartners ? 'flex-start' : 'center',
-              width: hasMultiplePartners ? 'max-content' : '100%',
-              animation: hasMultiplePartners ? undefined : 'none'
-            }}>
-              {Array.from({ length: partnerLoopGroups }).map((_, groupIndex) => (
-                <div
-                  className="partner-group"
-                  key={`partner-group-${groupIndex}`}
-                  aria-hidden={groupIndex > 0 ? 'true' : undefined}
-                  style={{ display: 'flex', flexShrink: 0, gap: '24px', paddingRight: '24px' }}
-                >
-                  {partners.map((partner, partnerIndex) => renderPartner(partner, `${groupIndex}-${partnerIndex}`))}
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
 
         {/* About Us Section */}
         <section 
@@ -1604,6 +1547,74 @@ const Home = () => {
         </section>
 
 
+        {/* Our Partners Section - 滚动展示合作伙伴 */}
+        <section
+          className="home-section home-section-compact"
+          ref={el => sectionRefs.current[3] = el}
+          data-section="partners"
+          style={{
+            background: 'linear-gradient(180deg, #f8f9fa 0%, #ffffff 50%, #f8f9fa 100%)',
+            padding: '56px 0 96px',
+            color: '#1d1d1f',
+            opacity: visibleSections.has('partners') ? 1 : 0,
+            transform: visibleSections.has('partners') ? 'translateY(0)' : 'translateY(60px)',
+            transition: 'all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94)'
+          }}
+        >
+          <div className="home-section-header home-container" style={{
+            textAlign: 'center',
+            maxWidth: '1200px',
+            margin: '0 auto 48px auto',
+            padding: '0 40px'
+          }}>
+            <SplitRevealText as="h2" text="Our Partners" className="section-title" style={{
+              fontSize: '52px',
+              fontWeight: 700,
+              color: '#1d1d1f',
+              marginBottom: '24px',
+              letterSpacing: 0,
+              fontFamily: "'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif"
+            }} />
+            <p style={{
+              fontSize: '19px',
+              color: '#6e6e73',
+              maxWidth: '800px',
+              margin: '0 auto',
+              lineHeight: 1.5,
+              fontWeight: 400
+            }}>
+              Proud to collaborate with leading brands and organizations around the world
+            </p>
+
+          </div>
+
+          {/* Scrolling marquee */}
+          <div className="partner-marquee" style={{
+            position: 'relative',
+            overflow: 'hidden',
+            padding: '20px 0',
+            WebkitMaskImage: hasMultiplePartners ? 'linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent)' : 'none',
+            maskImage: hasMultiplePartners ? 'linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent)' : 'none'
+          }}>
+            <div className="partner-track" style={{
+              display: 'flex',
+              justifyContent: hasMultiplePartners ? 'flex-start' : 'center',
+              width: hasMultiplePartners ? 'max-content' : '100%',
+              animation: hasMultiplePartners ? undefined : 'none'
+            }}>
+              {Array.from({ length: partnerLoopGroups }).map((_, groupIndex) => (
+                <div
+                  className="partner-group"
+                  key={`partner-group-${groupIndex}`}
+                  aria-hidden={groupIndex > 0 ? 'true' : undefined}
+                  style={{ display: 'flex', flexShrink: 0, gap: '24px', paddingRight: '24px' }}
+                >
+                  {partners.map((partner, partnerIndex) => renderPartner(partner, `${groupIndex}-${partnerIndex}`))}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
       </div>
     </>
   );
