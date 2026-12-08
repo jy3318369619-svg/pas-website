@@ -2,16 +2,8 @@ import React, { useState, useEffect, useRef } from 'react';
 // Images moved to public/images folder - using direct paths
 
 const Technology = () => {
-  const [scrollY, setScrollY] = useState(0);
   const [visibleSections, setVisibleSections] = useState(new Set());
-  const [hoveredCards, setHoveredCards] = useState({});
   const sectionRefs = useRef([]);
-
-  useEffect(() => {
-    const handleScroll = () => setScrollY(window.scrollY);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -31,10 +23,6 @@ const Technology = () => {
 
     return () => observer.disconnect();
   }, []);
-
-  const handleCardHover = (index, isHovered) => {
-    setHoveredCards(prev => ({ ...prev, [index]: isHovered }));
-  };
 
   // CSS animations
   // Removed duplicate styles declaration to fix redeclaration error
@@ -170,7 +158,6 @@ const Technology = () => {
       )
     }
   ];
-
 
   const styles = `
     @keyframes fadeInUp {
@@ -567,7 +554,7 @@ const Technology = () => {
                   <div className={`tech-media ${useMediaCard ? 'tech-media-card' : ''}`}>
                     {tech.icon}
                   </div>
-                  
+
                   <div className="tech-content">
                     <div className="tech-label-row">
                       <span className="tech-label">
@@ -579,15 +566,15 @@ const Technology = () => {
                         </span>
                       )}
                     </div>
-                    
+
                     <h2 className="tech-title">
                       {tech.title}
                     </h2>
-                    
+
                     <p className="tech-description">
                       {tech.description}
                     </p>
-                    
+
                     <div className="tech-highlights">
                       {tech.highlights.map((highlight, idx) => (
                         <span 

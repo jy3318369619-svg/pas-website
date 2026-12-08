@@ -3,18 +3,11 @@ import { useNavigate } from 'react-router-dom';
 
 const Products = () => {
   const navigate = useNavigate();
-  const [scrollY, setScrollY] = useState(0);
   const [visibleSections, setVisibleSections] = useState(new Set());
   const [hoveredCards, setHoveredCards] = useState({});
   const [expandedProducts, setExpandedProducts] = useState({});
   const [hoveredProductItems, setHoveredProductItems] = useState({});
   const sectionRefs = useRef([]);
-
-  useEffect(() => {
-    const handleScroll = () => setScrollY(window.scrollY);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -295,7 +288,7 @@ const Products = () => {
                     background: 'url("data:image/svg+xml,%3Csvg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%23ffffff" fill-opacity="0.1"%3E%3Cpath d="M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")',
                     opacity: 0.1
                   }} />
-                  
+
                   <div style={{
                     display: 'flex',
                     alignItems: 'center',
@@ -335,7 +328,7 @@ const Products = () => {
                       ▼
                     </div>
                   </div>
-                  
+
                   <p style={{
                     fontSize: '15px',
                     margin: '16px 0 0',
@@ -368,7 +361,7 @@ const Products = () => {
                     {product.productList.map((item, itemIndex) => {
                       const itemKey = `${product.id}-${itemIndex}`;
                       const hasDetailPage = Boolean(item.detailPath) || product.id === 'snooker' || product.id === 'chinese-pool' || product.id === 'pool' || product.id === 'other-accessories';
-                      
+
                       return (
                         <div 
                           key={item.name}
@@ -419,7 +412,7 @@ const Products = () => {
                           }}>
                             {item.description}
                           </p>
-                          
+
                           {hasDetailPage && (
                             <div style={{
                               position: 'absolute',

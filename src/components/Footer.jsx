@@ -22,17 +22,13 @@ const Footer = () => {
               textAlign: 'left'
             }}>
               <img 
-                src="/images/pns-logo.png" 
+                src="/images/pns logo.png"
                 alt="PNS Logo" 
                 style={{
                   height: '80px',
                   width: 'auto',
                   marginBottom: '16px',
                   display: 'block'
-                }}
-                onError={(e) => {
-                  console.log('Logo failed to load, trying alternative path');
-                  e.target.src = '/images/pns logo.png';
                 }}
               />
               <p style={{

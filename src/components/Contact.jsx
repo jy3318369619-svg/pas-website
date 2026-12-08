@@ -1,55 +1,27 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState } from 'react';
 import emailjs from '@emailjs/browser';
 
 const Contact = () => {
-  const [scrollY, setScrollY] = useState(0);
-  const [visibleSections, setVisibleSections] = useState(new Set());
   const [hoveredInputs, setHoveredInputs] = useState({});
   const [focusedInputs, setFocusedInputs] = useState({});
   const [hoveredButton, setHoveredButton] = useState(false);
   const [hoveredContactItems, setHoveredContactItems] = useState({});
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
-  const sectionRefs = useRef([]);
-
-  useEffect(() => {
-    const handleScroll = () => setScrollY(window.scrollY);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setVisibleSections(prev => new Set([...prev, entry.target.dataset.section]));
-          }
-        });
-      },
-      { threshold: 0.2 }
-    );
-
-    sectionRefs.current.forEach((ref) => {
-      if (ref) observer.observe(ref);
-    });
-
-    return () => observer.disconnect();
-  }, []);
 
   const handleSubmit = (e) => {
     e.preventDefault();
     const button = e.target.querySelector('button[type="submit"]');
-    
+
     // 禁用按钮防止重复提交
     button.disabled = true;
     button.innerHTML = 'Sending...';
     button.style.transform = 'scale(0.95)';
-    
+
     // EmailJS 配置
     const serviceID = 'service_edvtntk';
     const templateID = 'template_f2votpp';
     const publicKey = 'yiMfjO2OchmDlyYzQ';
-    
+
     // 准备发送的数据
     const templateParams = {
       from_name: formData.name,
@@ -57,7 +29,7 @@ const Contact = () => {
       message: formData.message,
       to_email: 'pnsbilliardcloth@gmail.com'
     };
-    
+
     // 发送邮件
     emailjs.send(serviceID, templateID, templateParams, publicKey)
       .then(() => {
@@ -636,7 +608,7 @@ const Contact = () => {
             }}>
               Get in touch
             </h2>
-            
+
             <div className="contact-list" style={{
               display: 'flex',
               flexDirection: 'column',

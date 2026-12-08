@@ -10,7 +10,6 @@ const Home = () => {
   const [hoveredCards, setHoveredCards] = useState({});
   const [hoveredButtons, setHoveredButtons] = useState({});
   const [activeProductCategory, setActiveProductCategory] = useState('snooker');
-  const [selectedColors, setSelectedColors] = useState({});
   const [expandedAchievements, setExpandedAchievements] = useState({});
   const sectionRefs = useRef([]);
 
@@ -55,14 +54,6 @@ const Home = () => {
   // 新增：处理产品类别切换
   const handleProductCategoryChange = (category) => {
     setActiveProductCategory(category);
-  };
-
-  // 处理颜色选择
-  const handleColorSelect = (productIndex, colorIndex) => {
-    setSelectedColors(prev => ({
-      ...prev,
-      [`${activeProductCategory}-${productIndex}`]: colorIndex
-    }));
   };
 
   // 处理成就展开/收缩 - 确保独立性
@@ -239,7 +230,6 @@ const Home = () => {
       }
     ]
   };
-
 
   // 合作伙伴数据
   const partners = [
@@ -719,7 +709,7 @@ const Home = () => {
               rotation={0}
             />
           </div>
-          
+
           {/* 减少渐变覆盖层的不透明度，让 Silk 效果更明显 */}
           <div style={{
             position: 'absolute',
@@ -730,7 +720,7 @@ const Home = () => {
             background: 'linear-gradient(135deg, rgba(10, 15, 28, 0.3), rgba(0, 0, 0, 0.4))',
             zIndex: 2
           }} />
-          
+
           <div className="container home-hero-inner" style={{
             maxWidth: '1200px',
             width: '100%',
@@ -756,7 +746,7 @@ const Home = () => {
                 PREMIUM QUALITY
               </span>
             </div>
-            
+
             <SplitRevealText as="h1" text="The Choice of Champions" className="hero-title" delay={0.25} style={{
               fontSize: '88px',
               fontWeight: 800,
@@ -767,7 +757,7 @@ const Home = () => {
               textShadow: '0 2px 8px rgba(0, 0, 0, 0.3)',
               animation: 'fadeInUp 1s ease-out 0.3s both'
             }} />
-            
+
             <div className="home-hero-copy" style={{
               marginBottom: '40px',
               maxWidth: '800px',
@@ -796,7 +786,7 @@ const Home = () => {
                 Built for speed, control, and consistency on every table.
               </p>
             </div>
-            
+
             <div className="home-hero-actions" style={{
               display: 'flex',
               gap: '16px',
@@ -851,8 +841,6 @@ const Home = () => {
             </div>
           </div>
         </section>
-
-
 
         {/* About Us Section */}
         <section 
@@ -917,7 +905,7 @@ const Home = () => {
                 </p>
               </div>
             </div>
-            
+
             <div style={{
               textAlign: 'center',
               marginTop: '40px'
@@ -992,7 +980,7 @@ const Home = () => {
                   Engineered billiard cloths crafted for ultimate precision and durability
                 </span>
               </p>
-              
+
               {/* Product Category Buttons */}
               <div className="home-product-tabs" style={{
                 display: 'flex',
@@ -1136,7 +1124,7 @@ const Home = () => {
                 </button>
               </div>
             </div>
-            
+
             <div className="product-grid home-product-grid" style={{
               display: 'grid',
               gridTemplateColumns: 'repeat(2, 1fr)',
@@ -1180,7 +1168,7 @@ const Home = () => {
                     opacity: hoveredCards[index] ? 0.6 : 0.3,
                     transition: 'opacity 0.4s ease'
                   }}></div>
-                  
+
                   {/* Image Area */}
                   {product.image ? (
                     <img 
@@ -1249,7 +1237,7 @@ const Home = () => {
                     }}>
                       {product.description}
                     </p>
-                    
+
                     <button 
                       onClick={() => handleLearnMore(product)}
                       style={{
@@ -1274,7 +1262,6 @@ const Home = () => {
             </div>
           </div>
         </section>
-
 
         {/* Ambassadors & Partnerships Section */}
         <section 
@@ -1318,7 +1305,7 @@ const Home = () => {
                 Trusted by world-class players and prestigious tournaments worldwide
               </p>
             </div>
-            
+
             {/* Ambassadors Grid */}
             <div className="ambassadors-grid home-ambassadors-grid" style={{
               display: 'grid',
@@ -1415,7 +1402,7 @@ const Home = () => {
                     height: '4px',
                     background: ambassador.color
                   }} />
-                  
+
                   {/* Ambassador Photo - 4:5 ratio */}
                   <img 
                     className="home-ambassador-photo"
@@ -1432,7 +1419,7 @@ const Home = () => {
                       boxShadow: '0 4px 16px rgba(0, 0, 0, 0.1)'
                     }}
                   />
-                  
+
                   {/* Text area - dynamic height */}
                   <div style={{
                     minHeight: '100px',
@@ -1459,7 +1446,7 @@ const Home = () => {
                         {ambassador.country}
                       </p>
                   </div>
-                    
+
                     {/* Achievements placeholder */}
                   <div style={{
                       background: 'rgba(248, 249, 250, 0.8)',
@@ -1496,7 +1483,7 @@ const Home = () => {
                           ▼
                   </div>
                 </div>
-                      
+
                       {/* Expandable content */}
                       <div style={{
                         maxHeight: expandedAchievements[`ambassador-${index}`] ? '400px' : '0',
@@ -1525,7 +1512,7 @@ const Home = () => {
                           </ul>
             </div>
                       </div>
-                      
+
                       {/* Collapsed state text */}
                       {!expandedAchievements[`ambassador-${index}`] && (
                         <p style={{
@@ -1545,7 +1532,6 @@ const Home = () => {
 
           </div>
         </section>
-
 
         {/* Our Partners Section - 滚动展示合作伙伴 */}
         <section

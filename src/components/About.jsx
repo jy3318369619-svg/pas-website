@@ -4,15 +4,8 @@ import { useNavigate } from 'react-router-dom';
 
 const About = () => {
   const navigate = useNavigate();
-  const [scrollY, setScrollY] = useState(0);
   const [visibleSections, setVisibleSections] = useState(new Set());
   const sectionRefs = useRef([]);
-
-  useEffect(() => {
-    const handleScroll = () => setScrollY(window.scrollY);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -117,28 +110,6 @@ const About = () => {
     padding: '0 40px'
   };
 
-  const sectionTitleStyle = {
-    fontSize: '56px',
-    fontWeight: 600,
-    color: '#2c3e50',
-    textAlign: 'center',
-    marginBottom: '24px',
-    fontFamily: "'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif",
-    letterSpacing: '-0.01em',
-    position: 'relative'
-  };
-
-  const sectionSubtitleStyle = {
-    fontSize: '19px',
-    color: '#5a6c7d',
-    textAlign: 'center',
-    marginBottom: '56px',
-    margin: '0 auto 56px',
-    fontWeight: 400,
-    maxWidth: '700px',
-    lineHeight: 1.6
-  };
-
   const timelineItemStyle = (index, isVisible) => ({
     display: 'flex',
     alignItems: 'stretch',
@@ -162,11 +133,6 @@ const About = () => {
     transition: 'all 0.3s ease'
   };
 
-  const timelineContentHoverStyle = {
-    transform: 'translateY(-8px)',
-    boxShadow: '0 20px 40px rgba(0, 0, 0, 0.15)'
-  };
-
   const timelineYearStyle = {
     fontSize: '29px',
     fontWeight: 600,
@@ -185,51 +151,6 @@ const About = () => {
     marginBottom: '20px',
     fontWeight: 400,
     paddingLeft: '24px'
-  };
-
-  const quoteStyle = {
-    background: 'linear-gradient(135deg, rgba(0, 122, 255, 0.1) 0%, rgba(0, 122, 255, 0.05) 100%)',
-    padding: '32px',
-    borderRadius: '16px',
-    borderLeft: '4px solid #007AFF',
-    fontStyle: 'italic',
-    fontSize: '18px',
-    color: '#1a1a1a',
-    lineHeight: 1.6,
-    margin: '30px 0',
-    position: 'relative',
-    overflow: 'hidden'
-  };
-
-  const imageContainerStyle = (isHovered) => ({
-    width: '100%',
-    height: '400px',
-    background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-    borderRadius: '20px',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    fontSize: '64px',
-    color: '#ffffff',
-    position: 'relative',
-    overflow: 'hidden',
-    transform: isHovered ? 'scale(1.05)' : 'scale(1)',
-    transition: 'all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94)',
-    boxShadow: isHovered 
-      ? '0 25px 50px rgba(0, 0, 0, 0.25)' 
-      : '0 10px 30px rgba(0, 0, 0, 0.15)',
-    cursor: 'pointer'
-  });
-
-  const [hoveredItems, setHoveredItems] = useState({});
-  const [hoveredImages, setHoveredImages] = useState({});
-
-  const handleItemHover = (index, isHovered) => {
-    setHoveredItems(prev => ({ ...prev, [index]: isHovered }));
-  };
-
-  const handleImageHover = (index, isHovered) => {
-    setHoveredImages(prev => ({ ...prev, [index]: isHovered }));
   };
 
   // CSS animations
@@ -373,13 +294,13 @@ const About = () => {
                   }}
                 />
               </div>
-              
+
               <div style={timelineContentStyle}>
                 <div style={timelineYearStyle}>Our Manufacturing Philosophy</div>
                 <p style={timelineTextStyle}>
                   At PNS, we combine craftsmanship, technological expertise, and continuous innovation. Our commitment to independent research and development has allowed us to refine manufacturing techniques, enhance durability, and optimize the playability of our cloth.
                 </p>
-                
+
                 <button 
                   onClick={() => navigate('/technology')}
                   style={{
@@ -430,7 +351,7 @@ const About = () => {
                   Through rigorous internal quality management, we aim to meet the expectations of international markets and serve both professional tournaments and billiard clubs.
                 </p>
               </div>
-              
+
               <div style={{
                 flex: '0 0 400px',
                 position: 'relative'
@@ -473,9 +394,9 @@ const About = () => {
                 <p style={timelineTextStyle}>
                   As of 2025, PNS continues to build on its reputation for reliability, performance, and value. By balancing innovation with tradition, we remain dedicated to strengthening our presence in the global billiards industry and contributing to the sport's future growth.
                 </p>
-                
+
               </div>
-              
+
             </div>
           </div>
         </div>
