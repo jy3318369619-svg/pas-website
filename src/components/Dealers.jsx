@@ -215,6 +215,19 @@ const Dealers = () => {
           ]
         },
         { 
+          name: 'Nepal',
+          dealers: [
+            {
+              name: 'PSM TRADELINK',
+              fields: [
+                { label: 'Address', value: <>Kalimati, Kathmandu, Nepal</> },
+                { label: 'Tel', value: <>+977 9844342057</> },
+                { label: 'Email', value: <><a href="mailto:info@psmtradelink.com" style={{ color: '#007AFF', textDecoration: 'none' }}>info@psmtradelink.com</a></> },
+              ]
+            },
+          ]
+        },
+        {
           name: 'Pakistan', 
           dealers: [
             {
